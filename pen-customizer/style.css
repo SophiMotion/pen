@@ -125,6 +125,7 @@ button { width: 100%; padding: .65rem .8rem; line-height: 1.22; cursor: pointer;
 .stl-result { margin-top: .65rem; }
 .stl-result a { color: #8ab4f8; font-weight: 700; text-underline-offset: .2em; }
 .stl-result code { display: block; margin-top: .55rem; font-size: .8rem; line-height: 1.4; overflow-wrap: anywhere; }
+.stl-result code:empty { display: none; }
 
 @media (max-width: 740px) {
   .masthead-inner { padding: .85rem 1.15rem; }

@@ -1,5 +1,9 @@
 # Perzonalize Pen
 
+GitHub Pages serves `index.html` from the repository root. The browser version uses the compressed STL and builds the personalized insert in a Web Worker. It downloads the resulting STL through the browser. The browser engraver uses Manifold 3.5.5, OpenType.js 1.3.4, and Noto Sans CJK. Their licenses are in `vendor`.
+
+## Local version
+
 1. From this folder, run `node server.mjs` with Node.js 22 or newer.
 2. Open [Perzonalize Pen](http://127.0.0.1:4173/) and click **Generate pen STL**. Enter an inscription for an engraved pen, or clear the field for an unengraved pen.
 3. Open the file from `stl-exports` in your slicer in millimeters. The page also provides a **Download STL** link.

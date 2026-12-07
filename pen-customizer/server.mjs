@@ -8,7 +8,9 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { assemblePen, loadPenTemplate } from './pen-mesh.mjs';
+import { loadPenTemplate } from './pen-mesh.mjs';
+import { assemblePen } from './stl-layout.mjs';
+import { engravingFilenameStem, filenameStem } from './file-names.mjs';
 
 const host = '127.0.0.1';
 const port = 4173;
@@ -18,13 +20,11 @@ const blender = process.env.PEN_BLENDER_EXE ||
   join(process.env.ProgramFiles || 'C:/Program Files', 'Blender Foundation', 'Blender 5.0', 'blender.exe');
 const meshScript = fileURLToPath(new URL('engrave-mesh.py', import.meta.url));
 const outputFolder = fileURLToPath(new URL('../stl-exports/', import.meta.url));
-const illegalFilenameCharacters = /[<>:"/\\|?*\p{C}\p{Zl}\p{Zp}]/gu;
-const reservedWindowsName = /^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³])$/iu;
 const assets = new Map([
-  ['/', ['index.html', 'text/html; charset=utf-8']],
-  ['/style.css', ['style.css', 'text/css; charset=utf-8']],
-  ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
-  ['/profabx.png', ['profabx.png', 'image/png']],
+  ['/', ['../index.html', 'text/html; charset=utf-8']],
+  ['/pen-customizer/style.css', ['style.css', 'text/css; charset=utf-8']],
+  ['/pen-customizer/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/pen-customizer/profabx.png', ['profabx.png', 'image/png']],
 ]);
 
 class RequestError extends Error {
@@ -63,11 +63,6 @@ async function getEngravingText(req) {
 function sendJson(res, status, data) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   res.end(JSON.stringify(data));
-}
-
-function filenameStem(text) {
-  const name = text.replace(illegalFilenameCharacters, '_');
-  return reservedWindowsName.test(name.split('.')[0].trimEnd()) ? `_${name}` : name;
 }
 
 function encodeFilename(filename) {
@@ -169,7 +164,7 @@ async function generateStl(text) {
       throw new RequestError(409, error.message);
     }
   }
-  return saveStl(segments, text ? filenameStem(text) : 'Unengraved Pen');
+  return saveStl(segments, engravingFilenameStem(text));
 }
 
 let busy = false;
