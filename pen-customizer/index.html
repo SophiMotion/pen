@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Perzonalize Pen | ProFabX</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <img class="wordmark" src="/profabx.png" alt="ProFabX" width="1151" height="164">
+    </div>
+  </header>
+  <main>
+    <h1>Perzonalize Pen</h1>
+    <p class="intro">Preview your engraving and generate an STL for your slicer.</p>
+    <div class="workspace">
+      <section class="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Pen preview</h2>
+        <div class="pen" aria-hidden="true">
+          <span class="pen-tip"></span>
+          <span class="pen-barrel"></span>
+          <span class="grip grip-top"></span>
+          <span class="grip grip-bottom"></span>
+          <span class="inset"><span class="plate"><span id="preview-text">2027 Bob</span></span></span>
+          <span class="pen-end"></span>
+        </div>
+        <span class="preview-caption">Illustrative preview</span>
+      </section>
+      <section class="editor" aria-labelledby="editor-title">
+        <h2 id="editor-title">Inscription</h2>
+        <form id="engraving-form">
+          <div class="field-heading">
+            <label for="engraving">Engraving text (optional)</label>
+            <span id="count" aria-hidden="true">8 / 32</span>
+          </div>
+          <input id="engraving" name="engraving" value="2027 Bob" maxlength="64" spellcheck="false" autocomplete="off" aria-describedby="download-hint">
+          <button class="primary" id="download-stl" type="submit" aria-describedby="download-hint">Generate pen STL</button>
+          <p class="download-hint" id="download-hint">Leave the field blank for an unengraved pen. STL dimensions are in millimeters.</p>
+        </form>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div id="stl-result" class="stl-result" hidden>
+          <a id="stl-link" download>Download STL</a>
+          <code id="stl-path"></code>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
