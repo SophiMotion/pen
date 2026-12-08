@@ -12,14 +12,23 @@
   <header class="masthead">
     <div class="masthead-inner">
       <img class="wordmark" src="./pen-customizer/profabx.png" alt="ProFabX" width="1151" height="164">
+      <label class="language-picker" for="language">
+        <span data-i18n="language">Language</span>
+        <select id="language">
+          <option value="en" lang="en" selected>English</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="ja" lang="ja">日本語</option>
+        </select>
+      </label>
     </div>
   </header>
   <main>
     <h1>Perzonalize Pen</h1>
-    <p class="intro">Preview your engraving and generate an STL for your slicer.</p>
+    <p class="intro" data-i18n="intro">Preview your engraving and generate an STL for your slicer.</p>
     <div class="workspace">
       <section class="preview" aria-labelledby="preview-title">
-        <h2 id="preview-title">Pen preview</h2>
+        <h2 id="preview-title" data-i18n="preview">Pen preview</h2>
         <div class="pen" aria-hidden="true">
           <span class="pen-tip"></span>
           <span class="pen-barrel"></span>
@@ -28,22 +37,22 @@
           <span class="inset"><span class="plate"><span id="preview-text">2027 Bob</span></span></span>
           <span class="pen-end"></span>
         </div>
-        <span class="preview-caption">Illustrative preview</span>
+        <span class="preview-caption" data-i18n="illustrative">Illustrative preview</span>
       </section>
       <section class="editor" aria-labelledby="editor-title">
-        <h2 id="editor-title">Inscription</h2>
+        <h2 id="editor-title" data-i18n="inscription">Inscription</h2>
         <form id="engraving-form">
           <div class="field-heading">
-            <label for="engraving">Engraving text (optional)</label>
+            <label for="engraving" data-i18n="engraving">Engraving text (optional)</label>
             <span id="count" aria-hidden="true">8 / 32</span>
           </div>
           <input id="engraving" name="engraving" value="2027 Bob" maxlength="64" spellcheck="false" autocomplete="off" aria-describedby="download-hint">
           <button class="primary" id="download-stl" type="submit" aria-describedby="download-hint">Generate pen STL</button>
-          <p class="download-hint" id="download-hint">Leave the field blank for an unengraved pen. STL dimensions are in millimeters.</p>
+          <p class="download-hint" id="download-hint" data-i18n="hint">Leave the field blank for an unengraved pen. STL dimensions are in millimeters.</p>
         </form>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
         <div id="stl-result" class="stl-result" hidden>
-          <a id="stl-link" download>Download STL</a>
+          <a id="stl-link" data-i18n="download" download>Download STL</a>
           <code id="stl-path"></code>
         </div>
       </section>
